@@ -37,17 +37,10 @@ npm run dev
 
 App runs at `http://localhost:8080`.
 
-## Tips / Stripe (later)
+## Tips
 
-The Support page is already in the app (`/support`). Until a link is set, the tip button stays off.
+The Support page (`/support`) links to [Ko-fi](https://ko-fi.com/james8989). Change `SUPPORT_URL` in [`src/lib/support.ts`](src/lib/support.ts) if that ever moves.
 
-When you have Stripe:
-
-1. Create a [Payment Link](https://dashboard.stripe.com/payment-links) (one-off tip amounts).
-2. Paste it as `SUPPORT_URL` in [`src/lib/support.ts`](src/lib/support.ts).
-3. Redeploy.
-
-Ko-fi, PayPal.me, or GitHub Sponsors work the same way — any `https://` URL.
 
 ## Stack
 
