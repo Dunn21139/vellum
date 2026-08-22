@@ -16,6 +16,7 @@ export declare function renderInstallPageHtml(
 export declare function renderWebManifest(hostHeader: string | null | undefined): string;
 export declare function grokPwaHeadTags(appName?: string): Array<[string, string]>;
 export declare const GROK_EXTENSIONS_SCRIPT_SRC: string;
+export declare function isGrokPlatformHost(hostHeader?: string | null): boolean;
 export declare function readGrokProjectId(): string;
 export declare function readXCreator(): string;
 export declare function readXCreatorId(): string;

@@ -10,6 +10,7 @@ const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36";
 
 const MAX_BYTES = 1_800_000;
+const ARCHIVE_TODAY_HOSTS = ["https://archive.ph", "https://archive.is", "https://archive.today"];
 
 async function fetchResponse(url: string, timeoutMs: number, extra: HeadersInit = {}) {
   const safe = await assertPublicHttpUrl(url);
@@ -86,7 +87,7 @@ async function fetchArchive(url: string): Promise<FetchedArticle> {
   }
 
   const res = await fetchResponse(snapshot, 16_000);
-  if (!res.ok) throw new Error("No public archive snapshot was found.");
+  if (!res.ok) throw new Error("No Internet Archive snapshot was found.");
   const html = await readBody(res);
   const finalStamp =
     stamp ||
@@ -100,6 +101,40 @@ async function fetchArchive(url: string): Promise<FetchedArticle> {
   );
   article.canonicalUrl = url;
   return article;
+}
+
+function looksLikeArchiveIndex(html: string) {
+  return /no results|nothing found|not been archived|save a copy/i.test(html) && html.length < 20_000;
+}
+
+async function fetchArchiveToday(url: string): Promise<FetchedArticle> {
+  let lastError = "No archive.today snapshot was found.";
+
+  for (const host of ARCHIVE_TODAY_HOSTS) {
+    try {
+      const res = await fetchResponse(`${host}/newest/${url}`, 16_000);
+      if (!res.ok) {
+        lastError = `archive.today returned ${res.status}.`;
+        continue;
+      }
+      const html = await readBody(res);
+      if (looksLikeArchiveIndex(html) || html.length < 800) {
+        lastError = "archive.today has no snapshot of this URL.";
+        continue;
+      }
+      const article = extractFromHtml(html, url, "archive", "archive.today");
+      article.canonicalUrl = url;
+      if (article.wordCount < 80) {
+        lastError = "archive.today snapshot was too thin.";
+        continue;
+      }
+      return article;
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : lastError;
+    }
+  }
+
+  throw new Error(lastError);
 }
 
 async function fetchReader(url: string): Promise<FetchedArticle> {
@@ -152,7 +187,8 @@ export async function openArticle(rawUrl: string): Promise<FetchedArticle> {
   if (!needFallback && live) return live;
 
   const settled = await Promise.allSettled([
-    withTimeout(fetchArchive(url), 20_000, "Archive"),
+    withTimeout(fetchArchive(url), 20_000, "Internet Archive"),
+    withTimeout(fetchArchiveToday(url), 18_000, "archive.today"),
     withTimeout(fetchReader(url), 22_000, "Reader"),
   ]);
 
@@ -177,7 +213,7 @@ export async function openArticle(rawUrl: string): Promise<FetchedArticle> {
 
   if (!best) {
     throw new Error(
-      `${failNotes.slice(0, 3).join(". ")}. Vellum does not log into subscriptions — it only uses the live page or a public archive.`,
+      `${failNotes.slice(0, 3).join(". ")}. Vellum only uses the live page or a public archive — it does not log into subscriptions.`,
     );
   }
 

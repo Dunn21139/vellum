@@ -34,7 +34,7 @@ const FEATURES = [
   {
     icon: Archive,
     title: "Public archives",
-    body: "If the live page is gated or thin, Vellum looks for an Internet Archive snapshot or a public reader copy.",
+    body: "If the live page is gated or thin, Vellum looks for an Internet Archive or archive.today snapshot, then a public reader copy.",
   },
   {
     icon: Highlighter,
@@ -125,8 +125,8 @@ function Home() {
       </div>
 
       <footer className="mx-auto max-w-5xl px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] text-sm text-fg-subtle sm:px-8">
-        Vellum uses the live page first, then public web archives. It does not log into
-        subscriptions, break DRM, or unlock paid video.
+        Vellum uses the live page first, then public web archives (Internet Archive,
+        archive.today). It does not log into subscriptions, break DRM, or unlock paid video.
       </footer>
     </main>
   );
