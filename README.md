@@ -21,7 +21,7 @@ Home-screen installable (Add to Home Screen). Tips later via Stripe / Ko-fi.
 | `XAI_API_KEY` | from [console.x.ai](https://console.x.ai) |
 | `VITE_AUTH_ENABLED` | `false` |
 
-4. Deploy. You get a `*.vercel.app` URL anyone can open — no Grok account.
+4. Deploy. You get a `*.vercel.app` URL anyone can open.
 5. Optional: add your own domain in the Vercel project (Settings → Domains).
 
 Briefings spend **your** xAI credits whenever a visitor clicks them.

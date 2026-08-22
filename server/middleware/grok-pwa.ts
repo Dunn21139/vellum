@@ -21,6 +21,7 @@ import {
   createHeadInjector,
   isDocumentPath,
   isInstallQuery,
+  isGrokPlatformHost,
   renderInstallPageHtml,
   renderWebManifest,
 } from "../../scripts/grok-pwa-shared.mjs";
@@ -82,7 +83,8 @@ export default async function grokPwaMiddleware(
   if (
     isInstallQuery(urlWithQuery) &&
     isDocumentPath(path) &&
-    acceptsHtml(event.req.headers.get("accept"))
+    acceptsHtml(event.req.headers.get("accept")) &&
+    isGrokPlatformHost(requestHost(event))
   ) {
     const html = renderInstallPageHtml(installPageTemplate, {
       host: requestHost(event),

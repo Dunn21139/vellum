@@ -22,7 +22,7 @@ export function InstallSheet({ open, onClose }: { open: boolean; onClose: () => 
           Install Vellum
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-fg-muted">
-          Opens like an app — icon on your phone, no Grok account, no App Store.
+          Opens like an app — icon on your phone, no App Store.
         </p>
 
         <ol className="mt-5 space-y-3 text-sm leading-relaxed">
@@ -67,7 +67,7 @@ export function InstallSheet({ open, onClose }: { open: boolean; onClose: () => 
         </ol>
 
         <p className="mt-5 text-xs leading-relaxed text-fg-subtle">
-          Use the published site (your grok.me or custom domain) — not the in-Grok preview.
+          Open this site in Safari or Chrome on your phone, then use Add to Home Screen.
         </p>
         <Button className="mt-4 w-full" onClick={onClose}>
           Got it

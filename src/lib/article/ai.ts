@@ -27,7 +27,7 @@ async function chat(messages: { role: string; content: string }[], maxTokens: nu
   });
 
   if (!res.ok) {
-    return { ok: false as const, error: `xAI API error ${res.status}` };
+    return { ok: false as const, error: `Briefing is unavailable right now (${res.status}).` };
   }
 
   const body = (await res.json()) as {

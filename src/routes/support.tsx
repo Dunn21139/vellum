@@ -30,7 +30,7 @@ function SupportPage() {
             <h2 className="mt-4 font-serif text-xl tracking-tight">Add it to your phone</h2>
             <p className="mt-2 text-sm leading-relaxed text-fg-muted">
               Safari or Chrome → Add to Home Screen. It gets an icon and opens full-screen.
-              Works on iPhone and Android. No store listing, no Grok login.
+              Works on iPhone and Android. No store listing.
             </p>
             <div className="mt-5">
               <InstallButton variant="hero" />
