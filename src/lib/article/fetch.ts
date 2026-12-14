@@ -4,6 +4,7 @@ import {
   extractFromMarkdown,
   pickRicher,
 } from "./extract";
+import { cleanIncomingUrl, isFacebookUrl, resolveFacebookShare } from "./facebook";
 import type { FetchedArticle } from "./types";
 
 const UA =
@@ -173,7 +174,13 @@ function withTimeout<T>(promise: Promise<T>, ms: number, label: string) {
 }
 
 export async function openArticle(rawUrl: string): Promise<FetchedArticle> {
-  const url = (await assertPublicHttpUrl(rawUrl)).toString();
+  let url = (await assertPublicHttpUrl(cleanIncomingUrl(rawUrl))).toString();
+
+  // A link shared from Facebook → open the article it points to.
+  if (isFacebookUrl(url)) {
+    const target = await resolveFacebookShare(url, fetchResponse, readBody);
+    url = (await assertPublicHttpUrl(target)).toString();
+  }
 
   let live: FetchedArticle | null = null;
   let liveError: string | null = null;
